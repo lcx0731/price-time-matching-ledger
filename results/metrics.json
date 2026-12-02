@@ -1,0 +1,813 @@
+{
+  "data": "deterministic synthetic orders; integer price ticks and quantity lots",
+  "purpose": "education only; not investment advice",
+  "initial_state": {
+    "sequence": 4,
+    "orders": [
+      {
+        "id": "S1",
+        "side": "sell",
+        "price": 101,
+        "original": 3,
+        "remaining": 3,
+        "filled": 0,
+        "canceled": 0,
+        "notional": 0,
+        "priority": 1
+      },
+      {
+        "id": "S2",
+        "side": "sell",
+        "price": 101,
+        "original": 4,
+        "remaining": 4,
+        "filled": 0,
+        "canceled": 0,
+        "notional": 0,
+        "priority": 2
+      },
+      {
+        "id": "S3",
+        "side": "sell",
+        "price": 103,
+        "original": 5,
+        "remaining": 5,
+        "filled": 0,
+        "canceled": 0,
+        "notional": 0,
+        "priority": 3
+      },
+      {
+        "id": "B1",
+        "side": "buy",
+        "price": 99,
+        "original": 2,
+        "remaining": 2,
+        "filled": 0,
+        "canceled": 0,
+        "notional": 0,
+        "priority": 4
+      }
+    ],
+    "trades": [],
+    "bids": [
+      {
+        "price": 99,
+        "quantity": 2,
+        "orders": [
+          "B1"
+        ]
+      }
+    ],
+    "asks": [
+      {
+        "price": 101,
+        "quantity": 7,
+        "orders": [
+          "S1",
+          "S2"
+        ]
+      },
+      {
+        "price": 103,
+        "quantity": 5,
+        "orders": [
+          "S3"
+        ]
+      }
+    ]
+  },
+  "execution_policies": {
+    "Market IOC": {
+      "incoming_order": {
+        "id": "Q",
+        "side": "buy",
+        "price": null,
+        "original": 10,
+        "remaining": 0,
+        "filled": 10,
+        "canceled": 0,
+        "notional": 1016,
+        "priority": 5
+      },
+      "filled_vwap_ticks": "508/5",
+      "ledger": {
+        "submitted_quantity": 24,
+        "executed_trade_quantity": 10,
+        "canceled_quantity": 0,
+        "resting_quantity": 4,
+        "buy_notional": 1016,
+        "sell_notional": 1016,
+        "accepted_events": 5,
+        "trade_count": 3
+      },
+      "events": [
+        {
+          "kind": "limit",
+          "id": "S1",
+          "side": "sell",
+          "price": 101,
+          "quantity": 3,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "S2",
+          "side": "sell",
+          "price": 101,
+          "quantity": 4,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "S3",
+          "side": "sell",
+          "price": 103,
+          "quantity": 5,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "B1",
+          "side": "buy",
+          "price": 99,
+          "quantity": 2,
+          "tif": "GTC"
+        },
+        {
+          "kind": "market",
+          "id": "Q",
+          "side": "buy",
+          "quantity": 10
+        }
+      ],
+      "final_state": {
+        "sequence": 5,
+        "orders": [
+          {
+            "id": "S1",
+            "side": "sell",
+            "price": 101,
+            "original": 3,
+            "remaining": 0,
+            "filled": 3,
+            "canceled": 0,
+            "notional": 303,
+            "priority": 1
+          },
+          {
+            "id": "S2",
+            "side": "sell",
+            "price": 101,
+            "original": 4,
+            "remaining": 0,
+            "filled": 4,
+            "canceled": 0,
+            "notional": 404,
+            "priority": 2
+          },
+          {
+            "id": "S3",
+            "side": "sell",
+            "price": 103,
+            "original": 5,
+            "remaining": 2,
+            "filled": 3,
+            "canceled": 0,
+            "notional": 309,
+            "priority": 3
+          },
+          {
+            "id": "B1",
+            "side": "buy",
+            "price": 99,
+            "original": 2,
+            "remaining": 2,
+            "filled": 0,
+            "canceled": 0,
+            "notional": 0,
+            "priority": 4
+          },
+          {
+            "id": "Q",
+            "side": "buy",
+            "price": null,
+            "original": 10,
+            "remaining": 0,
+            "filled": 10,
+            "canceled": 0,
+            "notional": 1016,
+            "priority": 5
+          }
+        ],
+        "trades": [
+          {
+            "trade_id": 1,
+            "event_sequence": 5,
+            "maker": "S1",
+            "taker": "Q",
+            "price": 101,
+            "quantity": 3
+          },
+          {
+            "trade_id": 2,
+            "event_sequence": 5,
+            "maker": "S2",
+            "taker": "Q",
+            "price": 101,
+            "quantity": 4
+          },
+          {
+            "trade_id": 3,
+            "event_sequence": 5,
+            "maker": "S3",
+            "taker": "Q",
+            "price": 103,
+            "quantity": 3
+          }
+        ],
+        "bids": [
+          {
+            "price": 99,
+            "quantity": 2,
+            "orders": [
+              "B1"
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "price": 103,
+            "quantity": 2,
+            "orders": [
+              "S3"
+            ]
+          }
+        ]
+      }
+    },
+    "Limit IOC 101": {
+      "incoming_order": {
+        "id": "Q",
+        "side": "buy",
+        "price": 101,
+        "original": 10,
+        "remaining": 0,
+        "filled": 7,
+        "canceled": 3,
+        "notional": 707,
+        "priority": 5
+      },
+      "filled_vwap_ticks": "101",
+      "ledger": {
+        "submitted_quantity": 24,
+        "executed_trade_quantity": 7,
+        "canceled_quantity": 3,
+        "resting_quantity": 7,
+        "buy_notional": 707,
+        "sell_notional": 707,
+        "accepted_events": 5,
+        "trade_count": 2
+      },
+      "events": [
+        {
+          "kind": "limit",
+          "id": "S1",
+          "side": "sell",
+          "price": 101,
+          "quantity": 3,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "S2",
+          "side": "sell",
+          "price": 101,
+          "quantity": 4,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "S3",
+          "side": "sell",
+          "price": 103,
+          "quantity": 5,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "B1",
+          "side": "buy",
+          "price": 99,
+          "quantity": 2,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "Q",
+          "side": "buy",
+          "price": 101,
+          "quantity": 10,
+          "tif": "IOC"
+        }
+      ],
+      "final_state": {
+        "sequence": 5,
+        "orders": [
+          {
+            "id": "S1",
+            "side": "sell",
+            "price": 101,
+            "original": 3,
+            "remaining": 0,
+            "filled": 3,
+            "canceled": 0,
+            "notional": 303,
+            "priority": 1
+          },
+          {
+            "id": "S2",
+            "side": "sell",
+            "price": 101,
+            "original": 4,
+            "remaining": 0,
+            "filled": 4,
+            "canceled": 0,
+            "notional": 404,
+            "priority": 2
+          },
+          {
+            "id": "S3",
+            "side": "sell",
+            "price": 103,
+            "original": 5,
+            "remaining": 5,
+            "filled": 0,
+            "canceled": 0,
+            "notional": 0,
+            "priority": 3
+          },
+          {
+            "id": "B1",
+            "side": "buy",
+            "price": 99,
+            "original": 2,
+            "remaining": 2,
+            "filled": 0,
+            "canceled": 0,
+            "notional": 0,
+            "priority": 4
+          },
+          {
+            "id": "Q",
+            "side": "buy",
+            "price": 101,
+            "original": 10,
+            "remaining": 0,
+            "filled": 7,
+            "canceled": 3,
+            "notional": 707,
+            "priority": 5
+          }
+        ],
+        "trades": [
+          {
+            "trade_id": 1,
+            "event_sequence": 5,
+            "maker": "S1",
+            "taker": "Q",
+            "price": 101,
+            "quantity": 3
+          },
+          {
+            "trade_id": 2,
+            "event_sequence": 5,
+            "maker": "S2",
+            "taker": "Q",
+            "price": 101,
+            "quantity": 4
+          }
+        ],
+        "bids": [
+          {
+            "price": 99,
+            "quantity": 2,
+            "orders": [
+              "B1"
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "price": 103,
+            "quantity": 5,
+            "orders": [
+              "S3"
+            ]
+          }
+        ]
+      }
+    },
+    "Limit GTC 101": {
+      "incoming_order": {
+        "id": "Q",
+        "side": "buy",
+        "price": 101,
+        "original": 10,
+        "remaining": 3,
+        "filled": 7,
+        "canceled": 0,
+        "notional": 707,
+        "priority": 5
+      },
+      "filled_vwap_ticks": "101",
+      "ledger": {
+        "submitted_quantity": 24,
+        "executed_trade_quantity": 7,
+        "canceled_quantity": 0,
+        "resting_quantity": 10,
+        "buy_notional": 707,
+        "sell_notional": 707,
+        "accepted_events": 5,
+        "trade_count": 2
+      },
+      "events": [
+        {
+          "kind": "limit",
+          "id": "S1",
+          "side": "sell",
+          "price": 101,
+          "quantity": 3,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "S2",
+          "side": "sell",
+          "price": 101,
+          "quantity": 4,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "S3",
+          "side": "sell",
+          "price": 103,
+          "quantity": 5,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "B1",
+          "side": "buy",
+          "price": 99,
+          "quantity": 2,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "Q",
+          "side": "buy",
+          "price": 101,
+          "quantity": 10,
+          "tif": "GTC"
+        }
+      ],
+      "final_state": {
+        "sequence": 5,
+        "orders": [
+          {
+            "id": "S1",
+            "side": "sell",
+            "price": 101,
+            "original": 3,
+            "remaining": 0,
+            "filled": 3,
+            "canceled": 0,
+            "notional": 303,
+            "priority": 1
+          },
+          {
+            "id": "S2",
+            "side": "sell",
+            "price": 101,
+            "original": 4,
+            "remaining": 0,
+            "filled": 4,
+            "canceled": 0,
+            "notional": 404,
+            "priority": 2
+          },
+          {
+            "id": "S3",
+            "side": "sell",
+            "price": 103,
+            "original": 5,
+            "remaining": 5,
+            "filled": 0,
+            "canceled": 0,
+            "notional": 0,
+            "priority": 3
+          },
+          {
+            "id": "B1",
+            "side": "buy",
+            "price": 99,
+            "original": 2,
+            "remaining": 2,
+            "filled": 0,
+            "canceled": 0,
+            "notional": 0,
+            "priority": 4
+          },
+          {
+            "id": "Q",
+            "side": "buy",
+            "price": 101,
+            "original": 10,
+            "remaining": 3,
+            "filled": 7,
+            "canceled": 0,
+            "notional": 707,
+            "priority": 5
+          }
+        ],
+        "trades": [
+          {
+            "trade_id": 1,
+            "event_sequence": 5,
+            "maker": "S1",
+            "taker": "Q",
+            "price": 101,
+            "quantity": 3
+          },
+          {
+            "trade_id": 2,
+            "event_sequence": 5,
+            "maker": "S2",
+            "taker": "Q",
+            "price": 101,
+            "quantity": 4
+          }
+        ],
+        "bids": [
+          {
+            "price": 101,
+            "quantity": 3,
+            "orders": [
+              "Q"
+            ]
+          },
+          {
+            "price": 99,
+            "quantity": 2,
+            "orders": [
+              "B1"
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "price": 103,
+            "quantity": 5,
+            "orders": [
+              "S3"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "queue_edits": {
+    "Reduce in place": {
+      "edited_order_filled": 3,
+      "second_order_filled": 1,
+      "ledger": {
+        "submitted_quantity": 14,
+        "executed_trade_quantity": 4,
+        "canceled_quantity": 2,
+        "resting_quantity": 4,
+        "buy_notional": 404,
+        "sell_notional": 404,
+        "accepted_events": 4,
+        "trade_count": 2
+      },
+      "events": [
+        {
+          "kind": "limit",
+          "id": "First",
+          "side": "sell",
+          "price": 101,
+          "quantity": 5,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "Second",
+          "side": "sell",
+          "price": 101,
+          "quantity": 5,
+          "tif": "GTC"
+        },
+        {
+          "kind": "reduce",
+          "id": "First",
+          "quantity": 3
+        },
+        {
+          "kind": "market",
+          "id": "Buy",
+          "side": "buy",
+          "quantity": 4
+        }
+      ],
+      "final_state": {
+        "sequence": 4,
+        "orders": [
+          {
+            "id": "First",
+            "side": "sell",
+            "price": 101,
+            "original": 5,
+            "remaining": 0,
+            "filled": 3,
+            "canceled": 2,
+            "notional": 303,
+            "priority": 1
+          },
+          {
+            "id": "Second",
+            "side": "sell",
+            "price": 101,
+            "original": 5,
+            "remaining": 4,
+            "filled": 1,
+            "canceled": 0,
+            "notional": 101,
+            "priority": 2
+          },
+          {
+            "id": "Buy",
+            "side": "buy",
+            "price": null,
+            "original": 4,
+            "remaining": 0,
+            "filled": 4,
+            "canceled": 0,
+            "notional": 404,
+            "priority": 4
+          }
+        ],
+        "trades": [
+          {
+            "trade_id": 1,
+            "event_sequence": 4,
+            "maker": "First",
+            "taker": "Buy",
+            "price": 101,
+            "quantity": 3
+          },
+          {
+            "trade_id": 2,
+            "event_sequence": 4,
+            "maker": "Second",
+            "taker": "Buy",
+            "price": 101,
+            "quantity": 1
+          }
+        ],
+        "bids": [],
+        "asks": [
+          {
+            "price": 101,
+            "quantity": 4,
+            "orders": [
+              "Second"
+            ]
+          }
+        ]
+      }
+    },
+    "Cancel and replace": {
+      "edited_order_filled": 0,
+      "second_order_filled": 4,
+      "ledger": {
+        "submitted_quantity": 17,
+        "executed_trade_quantity": 4,
+        "canceled_quantity": 5,
+        "resting_quantity": 4,
+        "buy_notional": 404,
+        "sell_notional": 404,
+        "accepted_events": 5,
+        "trade_count": 1
+      },
+      "events": [
+        {
+          "kind": "limit",
+          "id": "First",
+          "side": "sell",
+          "price": 101,
+          "quantity": 5,
+          "tif": "GTC"
+        },
+        {
+          "kind": "limit",
+          "id": "Second",
+          "side": "sell",
+          "price": 101,
+          "quantity": 5,
+          "tif": "GTC"
+        },
+        {
+          "kind": "cancel",
+          "id": "First"
+        },
+        {
+          "kind": "limit",
+          "id": "Replacement",
+          "side": "sell",
+          "price": 101,
+          "quantity": 3,
+          "tif": "GTC"
+        },
+        {
+          "kind": "market",
+          "id": "Buy",
+          "side": "buy",
+          "quantity": 4
+        }
+      ],
+      "final_state": {
+        "sequence": 5,
+        "orders": [
+          {
+            "id": "First",
+            "side": "sell",
+            "price": 101,
+            "original": 5,
+            "remaining": 0,
+            "filled": 0,
+            "canceled": 5,
+            "notional": 0,
+            "priority": 1
+          },
+          {
+            "id": "Second",
+            "side": "sell",
+            "price": 101,
+            "original": 5,
+            "remaining": 1,
+            "filled": 4,
+            "canceled": 0,
+            "notional": 404,
+            "priority": 2
+          },
+          {
+            "id": "Replacement",
+            "side": "sell",
+            "price": 101,
+            "original": 3,
+            "remaining": 3,
+            "filled": 0,
+            "canceled": 0,
+            "notional": 0,
+            "priority": 4
+          },
+          {
+            "id": "Buy",
+            "side": "buy",
+            "price": null,
+            "original": 4,
+            "remaining": 0,
+            "filled": 4,
+            "canceled": 0,
+            "notional": 404,
+            "priority": 5
+          }
+        ],
+        "trades": [
+          {
+            "trade_id": 1,
+            "event_sequence": 5,
+            "maker": "Second",
+            "taker": "Buy",
+            "price": 101,
+            "quantity": 4
+          }
+        ],
+        "bids": [],
+        "asks": [
+          {
+            "price": 101,
+            "quantity": 4,
+            "orders": [
+              "Second",
+              "Replacement"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "all_scenarios_passed_per_event_audit_and_json_replay": true
+}
